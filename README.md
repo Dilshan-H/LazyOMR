@@ -7,7 +7,7 @@
 ![GitHub issues](https://img.shields.io/github/issues/Dilshan-H/LazyOMR?style=for-the-badge)
 ![GitHub pull requests](https://img.shields.io/github/issues-pr/Dilshan-H/LazyOMR?style=for-the-badge)
 
-<!-- Image: LazyOMR - Github Banner-->
+<img width="1259" height="619" alt="LazyOMR - Github Banner" src="https://github.com/user-attachments/assets/efc8791e-d888-4acd-b21f-630b8fd91a56" />
 
 LazyOMR lets you create printable MCQ answer sheets, scan them with a phone camera, and score them offline. It is a privacy-first PWA with no backend, and the core app shell is about 280KB and with OpenCV.js, only about 3.4MB.
 
@@ -36,7 +36,8 @@ LazyOMR is built to fill these gaps: it keeps things as simple as possible, gene
 
 ## Inside LazyOMR
 
-[Screenshots]
+<img width="1200" height="686" alt="Screenshots-LazyOMR" src="https://github.com/user-attachments/assets/4b06d163-2994-4c4e-a442-02501a33eaab" />
+
 
 ## How to use LazyOMR?
 
@@ -72,7 +73,7 @@ LazyOMR is built to fill these gaps: it keeps things as simple as possible, gene
 
 The scanned bubble sheet will have boxes around the detected bubbles. Each color means a different detection result.
 
-<!-- Image -->
+<img width="885" height="436" alt="Colors-Legend-LazyOMR" src="https://github.com/user-attachments/assets/aff129a4-e3e4-4164-9e3b-550fc8c079f8" />
 
 ## Limitations
 
