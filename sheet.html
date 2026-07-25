@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Legacy Answer Sheet — LazyOMR</title>
+    <style>
+      :root {
+        --ink: #111;
+        --line: #111;
+        --muted: #555;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--ink);
+        background: #ddd;
+        margin: 0;
+        padding: 24px;
+      }
+      .toolbar {
+        max-width: 210mm;
+        margin: 0 auto 16px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .toolbar input {
+        font: inherit;
+        padding: 6px 8px;
+        border: 1px solid #999;
+        border-radius: 4px;
+      }
+      .toolbar button {
+        font: inherit;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        background: #1d1d1d;
+        color: #fff;
+        cursor: pointer;
+      }
+      .toolbar button:hover {
+        background: #333;
+      }
+      .toolbar label {
+        font-size: 13px;
+        color: #333;
+      }
+      .toolbar .back-link {
+        margin-left: auto;
+        font-size: 13px;
+        color: #555;
+        text-decoration: none;
+      }
+      .toolbar .back-link:hover {
+        color: #111;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        margin: 0 auto;
+        background: #fff;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+      }
+
+      .marker {
+        position: absolute;
+        background: #000;
+      }
+
+      .header {
+        position: absolute;
+        left: 15mm;
+        right: 15mm;
+        text-align: center;
+      }
+      .header .institute {
+        font-size: 16pt;
+        font-weight: bold;
+        margin: 0;
+      }
+      .header .exam {
+        font-size: 12pt;
+        margin: 2mm 0 0;
+        color: var(--muted);
+      }
+      .header .rule {
+        border: none;
+        border-top: 0.6mm solid var(--line);
+        margin-top: 3mm;
+      }
+
+      .student-box {
+        position: absolute;
+        left: 15mm;
+        right: 15mm;
+        border: 0.5mm solid var(--line);
+        display: flex;
+      }
+      .student-box .field {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        padding: 2mm 3mm;
+        font-size: 10pt;
+        border-right: 0.4mm solid var(--line);
+      }
+      .student-box .field:last-child {
+        border-right: none;
+      }
+      .student-box .field span.label {
+        color: var(--muted);
+        margin-right: 2mm;
+        white-space: nowrap;
+      }
+      .student-box .field .fill-line {
+        flex: 1;
+        border-bottom: 0.35mm solid #999;
+        height: 5mm;
+      }
+
+      .instr-box {
+        position: absolute;
+        left: 15mm;
+        right: 15mm;
+        border: 0.4mm solid var(--line);
+        border-radius: 1mm;
+        padding: 2mm 3mm;
+        font-size: 8pt;
+        color: var(--muted);
+        background: #fafafa;
+      }
+      .instr-box b {
+        color: var(--ink);
+      }
+
+      .q-label {
+        position: absolute;
+        font-size: 8.5pt;
+        transform: translate(0, -50%);
+      }
+      .bubble {
+        position: absolute;
+        border: 0.35mm solid #000;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6.5pt;
+        color: #333;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .toolbar {
+          display: none;
+        }
+        .page {
+          box-shadow: none;
+          margin: 0;
+        }
+        @page {
+          size: A4;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <label
+        >Institute name <input id="instituteInput" value="Institute name"
+      /></label>
+      <label>Exam name <input id="examInput" value="Exam name — Date" /></label>
+      <label
+        >Questions
+        <input
+          id="numQInput"
+          type="number"
+          min="1"
+          max="50"
+          value="50"
+          style="width: 60px"
+      /></label>
+      <button onclick="render()">Update</button>
+      <button onclick="window.print()">Print</button>
+      <a href="index.html" class="back-link">← Back to app</a>
+    </div>
+
+    <div class="page" id="page"></div>
+
+    <script src="js/layout.js"></script>
+    <script>
+      function mm(v) {
+        return v + "mm";
+      }
+
+      function render() {
+        const page = document.getElementById("page");
+        page.innerHTML = "";
+
+        const institute = document.getElementById("instituteInput").value;
+        const exam = document.getElementById("examInput").value;
+        const numQ = Math.max(
+          1,
+          Math.min(
+            50,
+            parseInt(document.getElementById("numQInput").value) || 50,
+          ),
+        );
+
+        const L = LayoutUtils.LAYOUT_MM;
+
+        // --- Corner markers ---
+        const corners = [
+          { top: L.marker.inset, left: L.marker.inset },
+          { top: L.marker.inset, right: L.marker.inset },
+          { bottom: L.marker.inset, right: L.marker.inset },
+          { bottom: L.marker.inset, left: L.marker.inset },
+        ];
+        corners.forEach((c) => {
+          const el = document.createElement("div");
+          el.className = "marker";
+          el.style.width = mm(L.marker.size);
+          el.style.height = mm(L.marker.size);
+          ["top", "left", "right", "bottom"].forEach((k) => {
+            if (c[k] !== undefined) el.style[k] = mm(c[k]);
+          });
+          page.appendChild(el);
+        });
+
+        // --- Header ---
+        const header = document.createElement("div");
+        header.className = "header";
+        header.style.top = mm(L.header.top);
+        header.innerHTML = `
+    <p class="institute">${institute}</p>
+    <p class="exam">${exam}</p>
+    <hr class="rule">
+  `;
+        page.appendChild(header);
+
+        // --- Student info box ---
+        const box = document.createElement("div");
+        box.className = "student-box";
+        box.style.top = mm(L.studentInfo.top);
+        box.style.height = mm(L.studentInfo.height);
+        box.innerHTML = `
+    <div class="field" style="flex: 2"><span class="label">Name</span><span class="fill-line"></span></div>
+    <div class="field" style="flex: 1"><span class="label">Index no.</span><span class="fill-line"></span></div>
+  `;
+        page.appendChild(box);
+
+        // --- Instructions box (single consolidated block, between student info and grid) ---
+        const instr = document.createElement("div");
+        instr.className = "instr-box";
+        instr.style.top = mm(L.studentInfo.top + L.studentInfo.height + 3);
+        instr.innerHTML = `<b>Instructions:</b> Use a dark pen or pencil. Shade each bubble fully for exactly one answer per question. Keep this sheet flat and unfolded when photographing it for scanning.`;
+        page.appendChild(instr);
+
+        // --- Bubble grid (respecting numQ) ---
+        const bubbles = LayoutUtils.getBubbleGrid().filter(
+          (b) => b.question <= numQ,
+        );
+        const seenQLabel = new Set();
+        bubbles.forEach((b) => {
+          if (!seenQLabel.has(b.question)) {
+            seenQLabel.add(b.question);
+            const lbl = document.createElement("div");
+            lbl.className = "q-label";
+            lbl.style.left = mm(b.xMm - L.grid.questionLabelWidth);
+            lbl.style.top = mm(b.yMm);
+            lbl.textContent = b.question + ".";
+            page.appendChild(lbl);
+          }
+          const dot = document.createElement("div");
+          dot.className = "bubble";
+          dot.style.width = mm(L.grid.bubbleDiameter);
+          dot.style.height = mm(L.grid.bubbleDiameter);
+          dot.style.left = mm(b.xMm);
+          dot.style.top = mm(b.yMm);
+          dot.textContent = b.option;
+          page.appendChild(dot);
+        });
+      }
+
+      function prefillFromQuery() {
+        const params = new URLSearchParams(location.search);
+        const institute = params.get("institute");
+        const examTitle = params.get("examTitle");
+        const examDate = params.get("examDate");
+        const numQ = params.get("numQ");
+        if (institute)
+          document.getElementById("instituteInput").value = institute;
+        if (examTitle) {
+          document.getElementById("examInput").value = examDate
+            ? `${examTitle} — ${examDate}`
+            : examTitle;
+        }
+        if (numQ) document.getElementById("numQInput").value = numQ;
+      }
+
+      prefillFromQuery();
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#12A594" />
+    <meta name="msapplication-TileColor" content="#F2F2F7" />
+    <title>LazyOMR</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="description"
+      content="Scan bubble sheets with your phone camera. Score MCQ exams offline, store marks, and generate marking grids. Open-source, privacy-first PWA - no internet needed."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="mask-icon" href="/favicon.svg" color="#F2F2F7" />
+    <meta property="og:title" content="Welcome to LazyOMR" />
+    <meta property="og:site_name" content="LazyOMR" />
+    <meta property="og:url" content="https://lazyomr.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Scan bubble sheets with your phone camera. Score MCQ exams offline, store marks, and generate marking grids. Open-source, privacy-first PWA - no internet needed."
+    />
+    <meta property="og:locale" content="en" />
+    <meta
+      property="og:image"
+      content="https://lazyomr.vercel.app/og-image.jpg"
+    />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+
+  <body>
+    <!-- ============ SPLASH ============ -->
+    <div id="splash">
+      <div class="splash-wrap">
+        <div class="marker-loader">
+          <div class="frame"></div>
+          <div class="dot tl"></div>
+          <div class="dot tr"></div>
+          <div class="dot br"></div>
+          <div class="dot bl"></div>
+        </div>
+        <div class="splash-word">LazyOMR</div>
+      </div>
+    </div>
+
+    <div id="toastHost"></div>
+
+    <div id="app">
+      <!-- ============ HOME ============ -->
+      <section class="screen active" id="screen-home">
+        <div class="navbar row">
+          <img class="app-icon" src="/icons/icon-192.png" alt="" />
+          <h1>LazyOMR</h1>
+          <div class="spacer"></div>
+          <button
+            class="icon-btn install-btn"
+            id="installBtn"
+            style="display: none"
+            aria-label="Install app"
+          >
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+          </button>
+          <div class="theme-toggle" id="themeToggle">
+            <button data-theme-choice="light" aria-label="Light mode">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="4.5" />
+                <path
+                  d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"
+                />
+              </svg>
+            </button>
+            <button data-theme-choice="dark" aria-label="Dark mode">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M20.7 15.3a8.7 8.7 0 0 1-11-11 9 9 0 1 0 11 11Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <main class="content">
+          <div class="section-title">Get started</div>
+          <div class="action-grid">
+            <button class="card action-card" data-nav="new-exam">
+              <div class="icon-wrap">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                  <path
+                    d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"
+                  />
+                  <path d="M12 12v6M9 15h6" />
+                </svg>
+              </div>
+              <div class="stack">
+                <span class="label">New exam</span>
+                <span class="sub"
+                  >Set up an answer key &amp; print a sheet</span
+                >
+              </div>
+              <div class="spacer"></div>
+              <svg
+                class="chev"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+
+            <button class="card action-card" data-nav="scan">
+              <div class="icon-wrap">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M20 8V6a2 2 0 0 0-2-2h-2M20 16v2a2 2 0 0 1-2 2h-2"
+                  />
+                  <rect x="8" y="9" width="8" height="6" rx="1" />
+                </svg>
+              </div>
+              <div class="stack">
+                <span class="label">Start scan</span>
+                <span class="sub">Score sheets with your camera</span>
+              </div>
+              <div class="spacer"></div>
+              <svg
+                class="chev"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+
+            <button class="card action-card half" data-nav="history">
+              <div class="icon-wrap">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </div>
+              <span class="label">History</span>
+              <span class="sub">Past exams &amp; results</span>
+            </button>
+
+            <button class="card action-card half" data-nav="settings">
+              <div class="icon-wrap">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"
+                  />
+                </svg>
+              </div>
+              <span class="label">Settings</span>
+              <span class="sub">Edit preferences</span>
+            </button>
+          </div>
+        </main>
+
+        <div class="credit-bar" id="creditBar">
+          <span id="versionLabel">v1.0.0</span> · Made with
+          <span style="color: var(--sem-incorrect)">♥</span> by Dilshan-H ·
+          <b>About</b>
+        </div>
+      </section>
+
+      <!-- ============ NEW EXAM (stub) ============ -->
+      <section class="screen" id="screen-new-exam">
+        <div class="navbar row">
+          <button class="back-btn" data-back>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+            Home
+          </button>
+        </div>
+        <main class="content">
+          <div class="wizard-progress">
+            <div class="seg" data-seg="1"></div>
+            <div class="seg" data-seg="2"></div>
+            <div class="seg" data-seg="3"></div>
+          </div>
+
+          <!-- Step 1: exam info -->
+          <div class="wizard-step" data-step="1">
+            <div class="section-title" style="margin-top: 0">Exam details</div>
+            <div class="field-group">
+              <label class="field-label" for="examTitle">Exam title</label>
+              <input
+                type="text"
+                id="examTitle"
+                placeholder="e.g. Mid-term — Grade 10 Physics"
+              />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="examDate">Date</label>
+              <input type="date" id="examDate" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="examNumQ"
+                >Number of questions</label
+              >
+              <input type="number" id="examNumQ" min="1" max="50" value="50" />
+              <div class="field-hint">Max 50 per sheet.</div>
+            </div>
+            <div class="wizard-actions">
+              <button class="btn btn-primary" id="wizToStep2">
+                Next: answer key
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: answer key -->
+          <div class="wizard-step" data-step="2">
+            <div class="section-title" style="margin-top: 0">Answer key</div>
+            <p class="field-hint" style="margin-bottom: 10px">
+              Set the correct option for each question. You can leave some blank
+              and fill them in later from Settings.
+            </p>
+            <div class="answer-key-grid" id="wizAnswerGrid"></div>
+            <div class="wizard-actions">
+              <button class="btn btn-secondary" id="wizToStep1">Back</button>
+              <button class="btn btn-primary" id="wizToStep3">
+                Next: finish
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: summary + generate/save -->
+          <div class="wizard-step" data-step="3">
+            <div class="section-title" style="margin-top: 0">
+              Review &amp; save
+            </div>
+            <div class="card summary-card" id="wizSummary"></div>
+            <button
+              class="btn btn-secondary btn-block"
+              id="wizPrint"
+              style="margin-bottom: 10px"
+            >
+              Generate printable sheet ↗
+            </button>
+            <div class="wizard-actions">
+              <button class="btn btn-secondary" id="wizToStep2b">Back</button>
+              <button class="btn btn-primary" id="wizSave">Save exam</button>
+            </div>
+          </div>
+        </main>
+      </section>
+
+      <!-- ============ SCAN [handled by scan.js] ============ -->
+      <section class="screen" id="screen-scan">
+        <div class="navbar row">
+          <button class="back-btn" data-back>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+            Home
+          </button>
+        </div>
+
+        <!-- Phase: pick an exam -->
+        <main class="content" id="scanPickPhase">
+          <div class="section-title">Choose an exam to scan</div>
+          <div id="scanPickList"></div>
+          <div class="empty-state" id="scanPickEmpty" style="display: none">
+            <div class="glyph">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                <path
+                  d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"
+                />
+              </svg>
+            </div>
+            <h3>No exams yet</h3>
+            <p>
+              Create an exam first, then come back here to scan sheets for it.
+            </p>
+            <button
+              class="btn btn-primary"
+              style="margin-top: 14px"
+              data-nav="new-exam"
+            >
+              New exam
+            </button>
+          </div>
+        </main>
+
+        <!-- Phase: exam hub (summary + results table + rank) -->
+        <main class="content" id="scanHubPhase" style="display: none">
+          <div class="hub-header card">
+            <div class="hub-title" id="hubTitle"></div>
+            <div class="hub-meta" id="hubMeta"></div>
+          </div>
+          <button
+            class="btn btn-primary btn-block"
+            id="hubScanBtn"
+            style="margin: 14px 0"
+          >
+            Scan a sheet
+          </button>
+
+          <div
+            class="row"
+            style="justify-content: space-between; margin: 10px 4px 8px"
+          >
+            <div class="section-title" style="margin: 0">Results</div>
+            <button
+              class="btn btn-ghost"
+              id="hubExportBtn"
+              style="padding: 4px 6px"
+            >
+              Export CSV
+            </button>
+          </div>
+          <div id="hubResultsWrap">
+            <table class="rank-table" id="hubResultsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Index</th>
+                  <th>Score</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div
+            class="empty-state"
+            id="hubResultsEmpty"
+            style="display: none; padding: 30px 20px"
+          >
+            <p>No sheets scanned for this exam yet.</p>
+          </div>
+        </main>
+
+        <!-- Phase: after saving a result -->
+        <main class="content" id="scanAfterSavePhase" style="display: none">
+          <div class="empty-state" style="padding-top: 70px">
+            <div
+              class="glyph"
+              style="
+                background: var(--sem-correct-soft);
+                color: var(--sem-correct);
+              "
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+            </div>
+            <h3 id="afterSaveTitle">Saved</h3>
+            <p id="afterSaveSub"></p>
+          </div>
+          <div class="wizard-actions" style="padding: 0 4px">
+            <button class="btn btn-secondary" id="afterSaveEnd">
+              End of scans
+            </button>
+            <button class="btn btn-primary" id="afterSaveNext">
+              Scan next
+            </button>
+          </div>
+        </main>
+      </section>
+
+      <!-- ============ HISTORY ============ -->
+
+      <section class="screen" id="screen-history">
+        <div class="navbar row">
+          <button class="back-btn" data-back>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+            Home
+          </button>
+        </div>
+        <main class="content">
+          <div class="section-title">Exams</div>
+          <div id="historyList"></div>
+          <div class="empty-state" id="historyEmpty" style="display: none">
+            <div class="glyph">
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 3" />
+              </svg>
+            </div>
+            <h3>No exams yet</h3>
+            <p>
+              Create one from the home screen and it'll show up here with its
+              date, question count, and results.
+            </p>
+          </div>
+        </main>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="screen" id="screen-settings">
+        <div class="navbar row">
+          <button class="back-btn" data-back>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+            Home
+          </button>
+        </div>
+        <main class="content">
+          <div class="settings-group">
+            <div class="group-title">Institute</div>
+            <div class="card settings-card">
+              <div class="settings-item">
+                <label class="inline-label field-label" for="setInstitute"
+                  >Institute name</label
+                >
+                <input
+                  type="text"
+                  id="setInstitute"
+                  placeholder="Shown on every printed sheet"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-title">Detection sensitivity</div>
+            <div class="card settings-card">
+              <div class="settings-item">
+                <div class="row">
+                  <label class="inline-label" for="setDarkThreshold"
+                    >Darkness threshold</label
+                  >
+                  <input
+                    type="number"
+                    id="setDarkThreshold"
+                    min="0"
+                    max="255"
+                  />
+                </div>
+                <div class="field-hint">
+                  A bubble darker than this (0-255) counts as plausibly marked.
+                  Lower it if faint pencil marks are being missed; raise it if
+                  smudges are being read as marks.
+                </div>
+              </div>
+              <div class="settings-item">
+                <div class="row">
+                  <label class="inline-label" for="setSeparationMin"
+                    >Confidence gap</label
+                  >
+                  <input
+                    type="number"
+                    id="setSeparationMin"
+                    min="0"
+                    max="100"
+                  />
+                </div>
+                <div class="field-hint">
+                  How much darker the marked bubble must be than the runner-up
+                  to count as confident, rather than flagged for manual review.
+                </div>
+              </div>
+            </div>
+            <button
+              class="btn btn-ghost"
+              id="resetDetectionDefaults"
+              style="margin-top: 6px"
+            >
+              Reset to defaults
+            </button>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-title">Data</div>
+            <div class="card danger-zone">
+              <div class="danger-row" id="clearDataBtn">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"
+                  />
+                </svg>
+                Clear all exams &amp; settings
+              </div>
+            </div>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <!-- ============ ABOUT Pop-Up ============ -->
+    <div class="sheet-overlay" id="aboutOverlay"></div>
+    <div class="bottom-sheet" id="aboutSheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-body">
+        <div class="about-header">
+          <img src="/icons/icon-192.png" alt="" />
+          <h2>LazyOMR</h2>
+          <p>
+            Simple, fast, and private. Open-source PWA, on-device bubble-sheet
+            scanner.
+          </p>
+        </div>
+        <div class="pill-list" id="aboutPills">
+          <div class="pill-item">
+            <button class="pill-head" data-pill>
+              <svg
+                class="ic"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"
+                />
+              </svg>
+              What's new
+              <svg
+                class="chev"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+            <div class="pill-body">
+              <p>
+                <strong>v1.0.0</strong> - First draft: printable answer sheets,
+                camera-based marker detection, perspective correction, and
+                bubble scoring.
+              </p>
+            </div>
+          </div>
+          <div class="pill-item">
+            <button class="pill-head" data-pill>
+              <svg
+                class="ic"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z" />
+              </svg>
+              Privacy &amp; Terms
+              <svg
+                class="chev"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+            <div class="pill-body">
+              <p>
+                <strong
+                  >All scanning and scoring happens on your device.</strong
+                >
+                Exams and results are stored locally in your browser and are
+                never uploaded anywhere. Photos of sheets are discarded right
+                after scoring - only the student name, index, and final score
+                are saved. <br />
+                Camera access is only requested when you choose to scan a sheet,
+                and video stream is never recorded, saved or transmitted. <br />
+                Read
+                <a href="terms.html" target="_blank">Terms of Service</a> and
+                <a href="privacy.html" target="_blank">Privacy Policy</a> for
+                more information.
+              </p>
+            </div>
+          </div>
+          <div class="pill-item">
+            <button class="pill-head" data-pill>
+              <svg
+                class="ic"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 19.5V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14" />
+                <path d="M6 17h12M6 21h9" />
+              </svg>
+              License
+              <svg
+                class="chev"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+            <div class="pill-body">
+              <p>
+                <strong>The MIT License</strong>: This program is free software.
+                You can redistribute it and/or modify it under the terms of the
+                MIT License. Attribution is required by leaving the author name
+                and license info intact.
+              </p>
+            </div>
+          </div>
+          <div class="pill-item">
+            <button class="pill-head" data-pill>
+              <svg
+                class="ic"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 21s-8-5.2-8-12a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6.8-8 12-8 12z"
+                />
+              </svg>
+              Support the project
+              <svg
+                class="chev"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+            <div class="pill-body">
+              <p>
+                If you find this tool useful, consider supporting me on
+                <a href="https://www.buymeacoffee.com/dilshanh" target="_blank"
+                  >Buy Me a Coffee</a
+                >
+                ☕
+              </p>
+            </div>
+          </div>
+          <div class="pill-item">
+            <button class="pill-head" data-pill>
+              <svg
+                class="ic"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" />
+              </svg>
+              Source code
+              <svg
+                class="chev"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+            <div class="pill-body">
+              <p>
+                Plain HTML, CSS and JavaScript. Source code is available on
+                <a href="https://github.com/Dilshan-H/LazyOMR" target="_blank"
+                  >GitHub</a
+                >.
+              </p>
+            </div>
+          </div>
+          <div class="pill-item">
+            <button class="pill-head" data-pill>
+              <svg
+                class="ic"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 12h8M12 8v8" />
+              </svg>
+              Libraries &amp; credits
+              <svg
+                class="chev"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+            <div class="pill-body">
+              <p>
+                Bubble detection and image processing use
+                <a href="https://opencv.org/" target="_blank">OpenCV</a>.
+                Everything else is dependency-free.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CAMERA (full-screen) ============ -->
+    <div class="camera-overlay" id="cameraOverlay">
+      <video id="video" autoplay playsinline muted></video>
+      <div class="camera-top-bar">
+        <button class="icon-btn on-dark" id="cameraCloseBtn" aria-label="Close">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="camera-exam-name" id="cameraExamName"></div>
+      </div>
+      <div class="camera-toast" id="cameraToast">
+        Point the camera at the sheet
+      </div>
+      <div class="camera-bottom-bar">
+        <button class="btn btn-secondary" id="cameraUploadBtn">
+          Upload photo instead
+        </button>
+        <button class="btn btn-primary" id="cameraCaptureBtn" disabled>
+          Capture
+        </button>
+      </div>
+      <input
+        type="file"
+        id="cameraFileInput"
+        accept="image/*"
+        style="display: none"
+      />
+    </div>
+
+    <!-- ============ REVIEW (full-screen) ============ -->
+    <div class="camera-overlay" id="reviewOverlay">
+      <div class="review-topbar">
+        <div class="review-stats" id="reviewStats"></div>
+        <button
+          class="icon-btn"
+          id="reviewHelpBtn"
+          aria-label="What do the colors mean?"
+        >
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path
+              d="M12 16v-1a2 2 0 0 1 1-1.7c.7-.4 1-.9 1-1.6a2 2 0 1 0-4 0M12 18h.01"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="review-canvas-wrap" id="reviewCanvasWrap">
+        <canvas id="reviewCanvas"></canvas>
+      </div>
+      <div class="review-bottom-bar">
+        <button class="btn btn-secondary" id="reviewRetakeBtn">Retake</button>
+        <button class="btn btn-primary" id="reviewConfirmBtn">Confirm</button>
+      </div>
+    </div>
+
+    <!-- ============ ZOOM (full-screen) ============ -->
+    <div class="zoom-overlay" id="zoomOverlay">
+      <button
+        class="icon-btn on-dark zoom-close"
+        id="zoomCloseBtn"
+        aria-label="Close"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        >
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="zoom-viewport" id="zoomViewport">
+        <img id="zoomImage" alt="" />
+      </div>
+      <div class="zoom-hint">Double-tap to zoom · drag to pan</div>
+    </div>
+
+    <!-- ============ CONFIRM SHEET ============ -->
+    <div class="sheet-overlay" id="confirmOverlay"></div>
+    <div class="bottom-sheet" id="confirmSheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-body">
+        <div class="section-title" style="margin-top: 8px">Confirm result</div>
+        <div class="field-group">
+          <label class="field-label" for="confirmName">Student name</label>
+          <input
+            type="text"
+            id="confirmName"
+            placeholder="Required if no index"
+          />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="confirmIndex">Index no.</label>
+          <input
+            type="text"
+            id="confirmIndex"
+            placeholder="Required if no name"
+          />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="confirmScore"
+            >Score
+            <span style="font-weight: 400"
+              >(edit if detection looks wrong)</span
+            ></label
+          >
+          <input type="number" id="confirmScore" min="0" />
+        </div>
+        <div class="wizard-actions">
+          <button class="btn btn-secondary" id="confirmCancelBtn">
+            Back to review
+          </button>
+          <button class="btn btn-primary" id="confirmSaveBtn">
+            Save result
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ COLOR LEGEND SHEET ============ -->
+    <div class="sheet-overlay" id="legendOverlay"></div>
+    <div class="bottom-sheet" id="legendSheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-body">
+        <div class="section-title" style="margin-top: 8px">
+          What the colors mean
+        </div>
+        <div class="legend-row">
+          <span
+            class="legend-swatch"
+            style="border-color: var(--sem-correct)"
+          ></span>
+          Correct answer
+        </div>
+        <div class="legend-row">
+          <span
+            class="legend-swatch"
+            style="border-color: var(--sem-incorrect)"
+          ></span>
+          Marked, but wrong (correct one outlined in light green)
+        </div>
+        <div class="legend-row">
+          <span
+            class="legend-swatch"
+            style="border-color: var(--sem-unanswered)"
+          ></span>
+          Left unanswered
+        </div>
+        <div class="legend-row">
+          <span
+            class="legend-swatch"
+            style="border-color: var(--sem-doubt)"
+          ></span>
+          Unclear - multiple/faint marks, worth checking by eye
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PRINT OVERLAY ============ -->
+    <div class="camera-overlay" id="printOverlay">
+      <div class="print-topbar">
+        <button class="icon-btn" id="printCloseBtn" aria-label="Close">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="row" style="gap: 8px">
+          <span class="muted" style="font-size: 12.5px"
+            >Preview — actual print uses full A4</span
+          >
+        </div>
+      </div>
+      <div class="print-preview-wrap">
+        <div class="print-page" id="printPage"></div>
+      </div>
+      <div class="camera-bottom-bar">
+        <button class="btn btn-secondary" id="printCloseBtn2">Close</button>
+        <button class="btn btn-primary" id="printNowBtn">Print</button>
+      </div>
+    </div>
+
+    <script src="/js/layout.js"></script>
+    <script src="/js/storage.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/exam.js"></script>
+    <script src="/js/scan.js"></script>
+  </body>
+</html>

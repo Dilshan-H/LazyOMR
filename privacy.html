@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#12A594" />
+    <meta name="msapplication-TileColor" content="#F2F2F7" />
+    <title>LazyOMR | Privacy Policy</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="description"
+      content="Privacy policy for LazyOMR, a privacy-first, offline-first Progressive Web App (PWA) for scanning and scoring multiple-choice answer sheets."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="mask-icon" href="/favicon.svg" color="#F2F2F7" />
+    <meta property="og:title" content="LazyOMR | Privacy Policy" />
+    <meta property="og:site_name" content="LazyOMR" />
+    <meta property="og:url" content="https://lazyomr.vercel.app/privacy" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Privacy policy for LazyOMR, a privacy-first, offline-first Progressive Web App (PWA) for scanning and scoring multiple-choice answer sheets."
+    />
+    <meta property="og:locale" content="en" />
+    <meta
+      property="og:image"
+      content="https://lazyomr.vercel.app/og-image.jpg"
+    />
+    <link rel="stylesheet" href="/css/theme.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+
+    <!-- Page Styles -->
+    <style>
+      .section-hr {
+        border-color: var(--separator);
+        margin-bottom: 20px;
+      }
+      .section-title.privacy {
+        font-size: 1.1rem;
+      }
+      .section-subtitle {
+        display: block;
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+      .section-title {
+        margin-left: auto;
+      }
+      .section-content.privacy {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-inline: auto;
+        text-align: justify;
+        font-weight: 400;
+
+        a {
+          color: var(--accent);
+          text-decoration: none;
+        }
+        code {
+          font-family: monospace;
+          color: var(--text-secondary);
+          background-color: var(--surface);
+          padding: 0.1rem 0.3rem;
+          border-radius: 4px;
+        }
+      }
+      .page-content-subtitle {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============ SPLASH ============ -->
+    <div id="splash">
+      <div class="splash-wrap">
+        <div class="marker-loader">
+          <div class="frame"></div>
+          <div class="dot tl"></div>
+          <div class="dot tr"></div>
+          <div class="dot br"></div>
+          <div class="dot bl"></div>
+        </div>
+        <div class="splash-word">LazyOMR</div>
+      </div>
+    </div>
+
+    <div id="app">
+      <section class="screen active" id="screen-home">
+        <div class="navbar row">
+          <img class="app-icon" src="/icons/icon-192.png" alt="" />
+          <h1>LazyOMR</h1>
+          <div class="spacer"></div>
+          <div class="theme-toggle" id="themeToggle">
+            <button data-theme-choice="light" aria-label="Light mode">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="4.5" />
+                <path
+                  d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"
+                />
+              </svg>
+            </button>
+            <button data-theme-choice="dark" aria-label="Dark mode">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M20.7 15.3a8.7 8.7 0 0 1-11-11 9 9 0 1 0 11 11Z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <main class="content">
+          <div class="section-title privacy">Privacy Policy</div>
+          <span class="section-subtitle">Last updated: 25 July 2026</span>
+          <hr class="section-hr" />
+          <div class="section-content privacy">
+            <span class="page-content-subtitle">Summary</span>
+            <p>
+              This privacy policy explains what data is collected when you use
+              LazyOMR (the “Site”), how it is used, and which third-party
+              services are involved.
+            </p>
+            <p>
+              The Site is built to be as privacy-respecting as possible. There
+              are no trackers, no Google products, no analytics, and no data
+              sold to third parties. The only thing Vercel (where the website is
+              hosted) sees is what they need for DDoS protection and basic
+              routing. Read their privacy policy
+              <a
+                href="https://vercel.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                >here</a
+              >. The entire project is open-source and you can review the
+              <a
+                href="https://github.com/Dilshan-H/LazyOMR"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                source code on GitHub
+              </a>
+              to verify.
+            </p>
+
+            <p>
+              Camera access is strictly on-device and only requested when you
+              choose to scan a sheet. The video stream is never recorded, saved,
+              or transmitted. After scoring, only the student name, index, and
+              final score are saved locally on your device. Check the
+              <code>scan.js</code> file
+              <a
+                href="https://github.com/Dilshan-H/LazyOMR/blob/main/js/scan.js"
+                target="_blank"
+                rel="noopener noreferrer"
+                >here</a
+              >
+              where the camera access is requested and handled.
+            </p>
+
+            <span class="page-content-subtitle">Hosting Infrastructure</span>
+            <p>
+              The Site (https://lazyomr.vercel.app/) is hosted on Vercel. Like
+              any hosting provider, Vercel processes basic server logs (IP
+              address, request time, etc.) for security, performance, and abuse
+              prevention. Vercel Analytics and all optional tracking features
+              are disabled for this project. For details on what Vercel logs,
+              please see their privacy-policy
+              <a
+                href="https://vercel.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                >here</a
+              >.
+            </p>
+
+            <span class="page-content-subtitle"
+              >Progressive Web App & Local Storage</span
+            >
+            <p>
+              The Site is a Progressive Web App (PWA) that runs entirely in your
+              browser. It uses local storage to save your scanned sheets and
+              scores. This means that all your data stays on your device and is
+              not sent to any server or cloud service.
+            </p>
+
+            <span class="page-content-subtitle">Third-Party Libraries</span>
+            <p>
+              The Site uses only one third-party library, OpenCV.js, for image
+              processing. OpenCV.js is an open-source computer vision library
+              that runs entirely in the browser. It does not collect or transmit
+              any user data. You can read more about OpenCV
+              <a
+                href="https://opencv.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >here</a
+              >.
+            </p>
+            <p>
+              When you access the Site, your browser will request OpenCV.js from
+              <code>https://docs.opencv.org/</code> and load it into your
+              browser. Therefore, opencv.org may collect standard request
+              metadata (for example, your IP address) and log request metadata
+              according to their policies.
+            </p>
+
+            <span class="page-content-subtitle"
+              >Third-Party Links and Services</span
+            >
+            <p>
+              The Site may contain links to third-party websites or services. We
+              are not responsible for the privacy practices of these third
+              parties. We encourage you to read the privacy policies of any
+              third-party websites you visit.
+            </p>
+
+            <span class="page-content-subtitle"
+              >Changes to This Privacy Policy</span
+            >
+            <p>
+              Any changes to this privacy policy will be posted on this page
+              with an updated "Last updated" date. We encourage you to review
+              this policy periodically for any updates.
+            </p>
+
+            <span class="page-content-subtitle">Contact</span>
+            <p>
+              For any privacy-related questions or requests, contact:
+              <a href="mailto:growl-cherub-why@duck.com"
+                >growl-cherub-why@duck.com</a
+              >
+            </p>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <script>
+      // ---------------- Theme ----------------
+      const THEME_KEY = "lazyomr_theme"; // 'light' | 'dark'
+      function applyTheme(choice) {
+        const root = document.documentElement;
+        if (choice === "dark") root.setAttribute("data-theme", "dark");
+        else root.setAttribute("data-theme", "light");
+        document.querySelectorAll("#themeToggle button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.themeChoice === choice);
+        });
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta)
+          meta.setAttribute(
+            "content",
+            getComputedStyle(root).getPropertyValue("--bg").trim(),
+          );
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        const systemPrefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        applyTheme(saved || (systemPrefersDark ? "dark" : "light"));
+      }
+
+      document.getElementById("themeToggle").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-theme-choice]");
+        if (!btn) return;
+        const choice = btn.dataset.themeChoice;
+        localStorage.setItem(THEME_KEY, choice);
+        applyTheme(choice);
+      });
+
+      window.addEventListener("load", () => {
+        const MIN_SPLASH_MS = 900;
+        setTimeout(() => {
+          document.getElementById("splash").classList.add("hide");
+        }, MIN_SPLASH_MS);
+      });
+
+      initTheme();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+/* TEAM */
+	Dev:Dilshan-H
+	Contact: growl-cherub-why@duck.com
+	From:Sri Lanka
+
+/* THANKS */
+	OpenCV JS contributors
+    Fellow AI bots/models [Specially Claude]
+
+/* SITE */
+	Last update:2026/07/25
+	Language: English
+	Doctype:HTML5
+	IDE: VS Code
+    Tools: Inkscape, Photoshop
