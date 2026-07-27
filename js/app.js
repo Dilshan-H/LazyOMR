@@ -130,7 +130,7 @@ window.navigateToWithParam = navigateToWithParam;
 
 // ---------------- Bottom sheet swipe-to-close gesture ----------------
 let sheetSwipeStart = null;
-const SHEET_SWIPE_THRESHOLD = 50; // px
+const SHEET_SWIPE_THRESHOLD = 100; // px
 
 /**
  * Sets up the swipe-to-close gesture for a bottom sheet.
@@ -148,13 +148,28 @@ function setupSheetSwipeGesture(sheetId, overlayId, closeCallback) {
   sheet.addEventListener("touchmove", (e) => {
     if (!sheetSwipeStart) return;
     // Only allow swipe when scrolled to top to avoid interfering with scrolling
-    if (sheet.scrollTop > 0) sheetSwipeStart = null;
+    if (sheet.scrollTop > 0) {
+      sheetSwipeStart = null;
+      return;
+    }
+
+    const delta = e.touches[0].clientY - sheetSwipeStart.y;
+
+    if (delta > 0 && sheet.scrollTop === 0) {
+      if (sheet.style.transition !== "none") {
+        sheet.style.transition = "none";
+      }
+      sheet.style.transform = `translateY(${delta * 0.4}px)`;
+    }
   });
 
   sheet.addEventListener("touchend", (e) => {
     if (!sheetSwipeStart) return;
     const endY = e.changedTouches[0].clientY;
     const delta = endY - sheetSwipeStart.y;
+
+    sheet.style.transition = "";
+    sheet.style.transform = "";
 
     // Downward swipe (positive delta) beyond threshold closes the sheet
     if (delta > SHEET_SWIPE_THRESHOLD) {

@@ -450,6 +450,10 @@ html[data-theme="dark"] .pill-item .pill-head .ic {
   color: var(--accent);
   text-decoration: none;
 }
+.pill-item .pill-body ul {
+  padding-left: inherit;
+  margin: 6px 0 0;
+}
 
 /* ---------------- Wizard (New Exam) ---------------- */
 .wizard-progress {

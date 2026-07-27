@@ -127,8 +127,10 @@ document.getElementById("wizSave").addEventListener("click", () => {
     goToWizardStep(1);
     return;
   }
-  if (wizard.editingId) {
-    AppStorage.updateExam(wizard.editingId, {
+  const wasEditing = !!wizard.editingId;
+  let savedExam;
+  if (wasEditing) {
+    savedExam = AppStorage.updateExam(wizard.editingId, {
       title: wizard.title,
       date: wizard.date,
       numQuestions: wizard.numQuestions,
@@ -136,7 +138,7 @@ document.getElementById("wizSave").addEventListener("click", () => {
     });
     toast("Exam updated");
   } else {
-    AppStorage.createExam({
+    savedExam = AppStorage.createExam({
       title: wizard.title,
       date: wizard.date,
       numQuestions: wizard.numQuestions,
@@ -144,7 +146,14 @@ document.getElementById("wizSave").addEventListener("click", () => {
     });
     toast("Exam saved");
   }
-  navigateTo("scan"); //TODO: choose whether to go to scan or history after saving an exam
+
+  // Reset state
+  wizard = { step: 1, title: "", date: "", numQuestions: 50, answerKey: {} };
+
+  // New exam → Scan
+  // Edited exam → History
+  if (wasEditing) navigateTo("history");
+  else navigateToWithParam("scan", savedExam.id);
 });
 
 // ================= PRINT PREVIEW =================
@@ -182,10 +191,24 @@ function renderPrintPage({ institute, examTitle, examDate, numQuestions }) {
     { bottom: L.marker.inset, right: L.marker.inset },
     { bottom: L.marker.inset, left: L.marker.inset },
   ].forEach((c) => {
-    const el = document.createElement("div");
-    el.className = "p-marker";
-    el.style.width = mm(L.marker.size);
-    el.style.height = mm(L.marker.size);
+    // Using svg to bypass bg-graphics issue on mobile
+    const svgNS = "http://www.w3.org/2000/svg";
+    const el = document.createElementNS(svgNS, "svg");
+    el.classList.add("p-marker");
+
+    el.setAttribute("viewBox", "0 0 100 100");
+    el.setAttribute("width", mm(L.marker.size));
+    el.setAttribute("height", mm(L.marker.size));
+
+    const rect = document.createElementNS(svgNS, "rect");
+    rect.setAttribute("x", "0");
+    rect.setAttribute("y", "0");
+    rect.setAttribute("width", "100");
+    rect.setAttribute("height", "100");
+    rect.setAttribute("fill", "#000");
+
+    el.appendChild(rect);
+
     ["top", "left", "right", "bottom"].forEach((k) => {
       if (c[k] !== undefined) el.style[k] = mm(c[k]);
     });
