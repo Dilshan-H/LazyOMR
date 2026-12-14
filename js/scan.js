@@ -592,9 +592,7 @@ function runFullPipeline(sourceCanvas, quad) {
  * @returns {Object} The scored bubbles.
  */
 function scoreBubbles(grayMat, settings, numQuestions) {
-  const bubbles = LayoutUtils.getBubbleGridPx().filter(
-    (b) => b.question <= numQuestions,
-  );
+  const bubbles = LayoutUtils.getBubbleGridPx(numQuestions);
   const radius = Math.round(
     LayoutUtils.mmToPx(LayoutUtils.LAYOUT_MM.grid.bubbleDiameter) * 0.35,
   );

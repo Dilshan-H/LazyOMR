@@ -5,7 +5,7 @@
  * (c) 2026 Dilshan-H (https://github.com/Dilshan-H)
  * Licensed under MIT
  */
-const CACHE_NAME = "lazyomr-cache-v1.0.1";
+const CACHE_NAME = "lazyomr-cache-v1.0.3";
 const OPENCV_URL = "https://docs.opencv.org/4.9.0/opencv.js";
 
 const APP_SHELL = [

@@ -9,8 +9,8 @@
     <meta name="theme-color" content="#12A594" />
     <meta name="msapplication-TileColor" content="#F2F2F7" />
     <title>LazyOMR</title>
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta
       name="description"
@@ -21,9 +21,9 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-    <link rel="mask-icon" href="/favicon.svg" color="#F2F2F7" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="mask-icon" href="favicon.svg" color="#F2F2F7" />
     <meta property="og:title" content="Welcome to LazyOMR" />
     <meta property="og:site_name" content="LazyOMR" />
     <meta property="og:url" content="https://lazyomr.vercel.app/" />
@@ -37,8 +37,8 @@
       property="og:image"
       content="https://lazyomr.vercel.app/og-image.jpg"
     />
-    <link rel="stylesheet" href="/css/theme.css" />
-    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/app.css" />
   </head>
 
   <body>
@@ -62,7 +62,7 @@
       <!-- ============ HOME ============ -->
       <section class="screen active" id="screen-home">
         <div class="navbar row">
-          <img class="app-icon" src="/icons/icon-192.png" alt="" />
+          <img class="app-icon" src="icons/icon-192.png" alt="" />
           <h1>LazyOMR</h1>
           <div class="spacer"></div>
           <button
@@ -291,8 +291,8 @@
               <label class="field-label" for="examNumQ"
                 >Number of questions</label
               >
-              <input type="number" id="examNumQ" min="1" max="50" value="50" />
-              <div class="field-hint">Max 50 per sheet.</div>
+              <input type="number" id="examNumQ" min="1" max="100" value="50" />
+              <div class="field-hint">Max 100 per A4 sheet.</div>
             </div>
             <div class="wizard-actions">
               <button class="btn btn-primary" id="wizToStep2">
@@ -645,7 +645,7 @@
       <div class="sheet-grabber"></div>
       <div class="sheet-body">
         <div class="about-header">
-          <img src="/icons/icon-192.png" alt="" />
+          <img src="icons/icon-192.png" alt="" />
           <h2>LazyOMR</h2>
           <p>
             Simple, fast, and private. Open-source PWA, on-device bubble-sheet
@@ -1117,10 +1117,10 @@
       </div>
     </div>
 
-    <script src="/js/layout.js"></script>
-    <script src="/js/storage.js"></script>
-    <script src="/js/app.js"></script>
-    <script src="/js/exam.js"></script>
-    <script src="/js/scan.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/exam.js"></script>
+    <script src="js/scan.js"></script>
   </body>
 </html>

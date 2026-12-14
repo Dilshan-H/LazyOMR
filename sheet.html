@@ -188,7 +188,7 @@
           id="numQInput"
           type="number"
           min="1"
-          max="50"
+          max="100"
           value="50"
           style="width: 60px"
       /></label>
@@ -211,12 +211,8 @@
 
         const institute = document.getElementById("instituteInput").value;
         const exam = document.getElementById("examInput").value;
-        const numQ = Math.max(
-          1,
-          Math.min(
-            50,
-            parseInt(document.getElementById("numQInput").value) || 50,
-          ),
+        const numQ = LayoutUtils.normalizeQuestionCount(
+          document.getElementById("numQInput").value,
         );
 
         const L = LayoutUtils.LAYOUT_MM;
@@ -269,9 +265,7 @@
         page.appendChild(instr);
 
         // --- Bubble grid (respecting numQ) ---
-        const bubbles = LayoutUtils.getBubbleGrid().filter(
-          (b) => b.question <= numQ,
-        );
+        const bubbles = LayoutUtils.getBubbleGrid(numQ);
         const seenQLabel = new Set();
         bubbles.forEach((b) => {
           if (!seenQLabel.has(b.question)) {

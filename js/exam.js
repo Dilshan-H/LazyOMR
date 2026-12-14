@@ -104,9 +104,8 @@ document.getElementById("wizToStep2").addEventListener("click", () => {
   }
   wizard.title = title;
   wizard.date = document.getElementById("examDate").value;
-  wizard.numQuestions = Math.max(
-    1,
-    Math.min(50, parseInt(document.getElementById("examNumQ").value) || 50),
+  wizard.numQuestions = LayoutUtils.normalizeQuestionCount(
+    document.getElementById("examNumQ").value,
   );
   goToWizardStep(2);
 });
@@ -244,9 +243,7 @@ function renderPrintPage({ institute, examTitle, examDate, numQuestions }) {
   instr.innerHTML = `<b>Instructions:</b> Use a dark pen or pencil. Shade each bubble fully for exactly one answer per question. Keep this sheet flat and unfolded when photographing it for scanning.`;
   page.appendChild(instr);
 
-  const bubbles = LayoutUtils.getBubbleGrid().filter(
-    (b) => b.question <= numQuestions,
-  );
+  const bubbles = LayoutUtils.getBubbleGrid(numQuestions);
   const seen = new Set();
   bubbles.forEach((b) => {
     if (!seen.has(b.question)) {
