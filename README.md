@@ -25,7 +25,7 @@ LazyOMR is built to fill these gaps: it keeps things as simple as possible, gene
 
 ## Features
 
-- Create printable MCQ answer sheets for up to 50 questions
+- Create printable MCQ answer sheets for up to 100 questions with dynamic 2-4 column A4 layouts
 - Scan sheets with the phone camera or upload a photo when needed
 - Detect the sheet automatically, then crop, align, and score it on device
 - Generate and review exam results entirely offline

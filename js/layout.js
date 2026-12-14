@@ -1,7 +1,8 @@
 /**
  * layout.js - Defines the layout of the OMR sheet in millimeters.
- * and provides utility functions to be used by exam.js and scan.js
- * Grid: 50 questions max, arranged in 2 columns of 25 rows, 4 options (A/B/C/D) per question.
+ * Shared geometry for exam.js, sheet.html, and scan.js.
+ * Supports up to 100 questions using 2-4 columns of 25 rows each.
+ * The original two-column geometry is preserved for existing sheets (1-50).
  *
  * (c) 2026 Dilshan-H (https://github.com/Dilshan-H)
  * Licensed under MIT
@@ -33,29 +34,79 @@ const LAYOUT_MM = {
     height: 16,
   },
 
-  // Bubble grid
+  // Bubble grid. The first 50 questions retain the original two-column geometry.
   grid: {
     top: 70,
     bottom: 20, // mm reserved at bottom below the grid
-    numQuestions: 50,
-    columns: 2,
+    numQuestions: 50, // default for existing callers and new-exam wizard
+    maxQuestions: 100,
+    maxRowsPerColumn: 25,
+    columns: 2, // minimum/legacy column count
     optionsPerQuestion: 4,
     optionLabels: ["A", "B", "C", "D"],
-    colGap: 10, // mm gap between the two column blocks
+    colGap: 10, // mm; preserves the original two-column layout
+    threeColumnGap: 7.5,
+    fourColumnGap: 4,
+    sideMargin: 15, // mm; preserves the original two-column layout
+    fourColumnSideMargin: 12,
     bubbleDiameter: 4.2,
     bubbleGap: 8.2, // mm, center-to-center spacing between option bubbles
-    questionLabelWidth: 10, // mm reserved for the label before bubbles ("1.", "2.")
+    questionLabelWidth: 10, // mm reserved for the label before bubbles ("1.")
+    rowHeight: 7.6, // mm per question row
   },
 };
 
 // px-per-mm used for all canonical (post de-warp) pixel calculations.
 // Chosen to keep the warped canvas a manageable size for phone-grade
 // cameras while giving enough resolution per bubble (~17px bubble diameter).
-
 const PX_PER_MM = 4;
 
 function mmToPx(mm) {
   return Math.round(mm * PX_PER_MM);
+}
+
+/**
+ * Clamp a requested question count to the supported range.
+ * Missing/invalid values retain the historical 50-question default.
+ */
+function normalizeQuestionCount(numQuestions = LAYOUT_MM.grid.numQuestions) {
+  const parsed = Number.parseInt(numQuestions, 10);
+  if (!Number.isFinite(parsed)) return LAYOUT_MM.grid.numQuestions;
+  return Math.max(1, Math.min(LAYOUT_MM.grid.maxQuestions, parsed));
+}
+
+/**
+ * Return the dimensions used by the printable/scannable bubble grid.
+ * The number of rows stays fixed at 25 so sheets with 1-50 questions retain
+ * exactly the same coordinates as older LazyOMR releases.
+ */
+function getGridLayout(numQuestions = LAYOUT_MM.grid.numQuestions) {
+  const g = LAYOUT_MM.grid;
+  const questionCount = normalizeQuestionCount(numQuestions);
+  const columns = Math.max(
+    g.columns,
+    Math.ceil(questionCount / g.maxRowsPerColumn),
+  );
+  const sideMargin =
+    columns >= 4 ? g.fourColumnSideMargin : g.sideMargin;
+  const colGap =
+    columns === 2
+      ? g.colGap
+      : columns === 3
+        ? g.threeColumnGap
+        : g.fourColumnGap;
+  const colWidth =
+    (LAYOUT_MM.page.width - 2 * sideMargin - (columns - 1) * colGap) /
+    columns;
+
+  return {
+    questionCount,
+    columns,
+    rowsPerColumn: g.maxRowsPerColumn,
+    sideMargin,
+    colGap,
+    colWidth,
+  };
 }
 
 function getCanonicalMarkerCenters() {
@@ -80,29 +131,33 @@ function getCanonicalSize() {
   };
 }
 
-function getBubbleGrid() {
+/**
+ * Generate bubble coordinates for a requested exam size.
+ * Questions are placed top-to-bottom in each column, 25 rows per column.
+ */
+function getBubbleGrid(numQuestions = LAYOUT_MM.grid.numQuestions) {
   const g = LAYOUT_MM.grid;
-  const rowsPerCol = Math.ceil(g.numQuestions / g.columns);
-  const colWidth =
-    (LAYOUT_MM.page.width - 2 * 15 - (g.columns - 1) * g.colGap) / g.columns; // 15mm side margin
-  const rowHeight = 7.6; // mm per question row
-
+  const layout = getGridLayout(numQuestions);
   const bubbles = []; // { question, option, xMm, yMm }
-  for (let q = 1; q <= g.numQuestions; q++) {
-    const col = Math.floor((q - 1) / rowsPerCol);
-    const rowInCol = (q - 1) % rowsPerCol;
-    const colLeft = 15 + col * (colWidth + g.colGap);
-    const yMm = g.top + rowInCol * rowHeight;
+
+  for (let q = 1; q <= layout.questionCount; q++) {
+    const col = Math.floor((q - 1) / layout.rowsPerColumn);
+    const rowInCol = (q - 1) % layout.rowsPerColumn;
+    const colLeft =
+      layout.sideMargin + col * (layout.colWidth + layout.colGap);
+    const yMm = g.top + rowInCol * g.rowHeight;
+
     for (let o = 0; o < g.optionsPerQuestion; o++) {
       const xMm = colLeft + g.questionLabelWidth + o * g.bubbleGap;
       bubbles.push({ question: q, option: g.optionLabels[o], xMm, yMm });
     }
   }
+
   return bubbles;
 }
 
-function getBubbleGridPx() {
-  return getBubbleGrid().map((b) => ({
+function getBubbleGridPx(numQuestions = LAYOUT_MM.grid.numQuestions) {
+  return getBubbleGrid(numQuestions).map((b) => ({
     question: b.question,
     option: b.option,
     x: mmToPx(b.xMm),
@@ -114,6 +169,8 @@ window.LayoutUtils = {
   LAYOUT_MM,
   PX_PER_MM,
   mmToPx,
+  normalizeQuestionCount,
+  getGridLayout,
   getCanonicalMarkerCenters,
   getCanonicalSize,
   getBubbleGrid,
